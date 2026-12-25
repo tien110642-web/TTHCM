@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Thi Trắc Nghiệm - Tư Tưởng Hồ Chí Minh (ĐH Hàng Hải VN - 100 câu)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --primary-light: #e8eef5;
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-light: #fee2e2;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #1a2433;
+      --text-muted: #5a6a7e;
+      --border: #d8e0ea;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #22c55e;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #ef4444;
+      --warn: #a16207;
+      --warn-bg: #fef9c3;
+      --warn-border: #eab308;
+      --bm: #d97706;
+      --bm-bg: #fef3c7;
+      --shadow: 0 2px 10px rgba(30, 58, 95, 0.07);
+      --shadow-lg: 0 10px 28px rgba(30, 58, 95, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b6ea5;
+      --primary-hover: #4b82bd;
+      --primary-light: #1e2d42;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-light: #3b1d22;
+      --bg: #0f1724;
+      --surface: #172235;
+      --surface-alt: #1e2c44;
+      --text: #e8eef5;
+      --text-muted: #98a9be;
+      --border: #2b3d59;
+      --ok: #4ade80;
+      --ok-bg: #133123;
+      --ok-border: #22c55e;
+      --err: #f87171;
+      --err-bg: #3b1a1f;
+      --err-border: #ef4444;
+      --warn: #fde047;
+      --warn-bg: #332c14;
+      --warn-border: #ca8a04;
+      --bm: #fbbf24;
+      --bm-bg: #362812;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.28);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.24); }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Home */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border-top: 4px solid var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(20px, 4vw, 26px);
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    [data-theme="dark"] .hero h1 { color: #e8eef5; }
+    .hero p { color: var(--text-muted); font-size: 14px; }
+
+    .progress-summary {
+      margin-top: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .mini-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .mini-stats strong { color: var(--text); }
+
+    /* Mode Grid */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .mode-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-align: left;
+    }
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+    .mode-card.accent-card:hover { border-color: var(--accent); }
+    .mode-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .mode-card.accent-card .mode-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .mode-card h2 { font-size: 16.5px; font-weight: 700; }
+    .mode-card p { font-size: 13px; color: var(--text-muted); flex: 1; }
+    .mode-badge {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .mode-card.accent-card .mode-badge { color: var(--accent); }
+
+    /* Options Panel on Home */
+    .options-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 42px;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 13px; min-height: 36px; }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      align-items: start;
+    }
+    .quiz-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); background: var(--surface); }
+    .filter-select {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .badge-muted {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .bm-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bm-btn.active {
+      background: var(--bm-bg);
+      border-color: var(--bm);
+      color: var(--bm);
+    }
+    .q-text {
+      font-size: clamp(15.5px, 2.5vw, 18px);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.14s, background 0.14s;
+      min-height: 52px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err);
+      font-weight: 600;
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--err);
+      border-color: var(--err);
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+    .feedback.info { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+
+    .verify-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .q-nav-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-sheet-trigger { display: none; }
+
+    /* Result Banner */
+    .result-banner {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .result-score {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ok);
+      margin: 4px 0;
+    }
+    .result-detail {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    /* Sidebar Navigator */
+    .nav-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 76px;
+    }
+    .nav-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .nav-panel-head h3 { font-size: 14px; font-weight: 700; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-cell {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-cell.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .nav-cell.err { background: var(--err); color: #fff; border-color: var(--err); }
+    .nav-cell.sel { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-cell.current { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+    .nav-cell.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    /* Quick Review & Edit Answers View */
+    .review-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .review-item h4 { font-size: 14.5px; margin-bottom: 10px; line-height: 1.45; }
+    .review-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .review-opt {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s;
+    }
+    .review-opt.is-ans {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    /* Modal / Bottom sheet */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 30, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { font-size: 17px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Mobile bottom sheet for navigator */
+    .sheet-close { display: none; }
+    .sheet-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 48;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .mobile-sheet-trigger { display: inline-flex; }
+      .nav-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        border-radius: 18px 18px 0 0;
+        z-index: 50;
+        transform: translateY(105%);
+        transition: transform 0.25s ease;
+        max-height: 75vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav-panel.open { transform: translateY(0); }
+      .sheet-overlay.open { display: block; }
+      .sheet-close { display: inline-flex; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); max-height: 50vh; }
+    }
+    @media (max-width: 480px) {
+      .header-inner { padding: 10px 12px; }
+      .brand-sub { display: none; }
+      .container { padding: 12px 10px 36px; }
+      .q-card { padding: 15px; }
+      .opt-btn { padding: 12px; font-size: 14.5px; }
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()" title="Về trang chủ">
+        <div class="brand-badge">VMU</div>
+        <div class="brand-text">
+          <div class="brand-title">Ôn Thi Tư Tưởng Hồ Chí Minh</div>
+          <div class="brand-sub">Trường Đại học Hàng hải Việt Nam • 100 câu</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="goHome()" id="btnHomeNav" style="display:none;">Trang chủ</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="btnTheme" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: HOME -->
+    <section id="viewHome" class="view active">
+      <div class="hero">
+        <h1>Ôn Thi Trắc Nghiệm - Tư Tưởng Hồ Chí Minh</h1>
+        <p>Trường Đại học Hàng hải Việt Nam • Bộ đề nguyên bản 100 câu hỏi, chạy mượt cả khi offline trên điện thoại và máy tính.</p>
+
+        <div class="progress-summary">
+          <div class="progress-top">
+            <span>Tiến độ ôn tập đã lưu</span>
+            <span id="homeProgressText">0 / 100 câu (0%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="homeProgressBar" style="width: 0%;"></div>
+          </div>
+          <div class="mini-stats">
+            <span>Đúng: <strong id="homeCorrect">0</strong></span>
+            <span>Sai: <strong id="homeWrong">0</strong></span>
+            <span>Đánh dấu: <strong id="homeBookmarked">0</strong></span>
+            <span>Kho câu sai: <strong id="homeWrongPool">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" onclick="startPractice()">
+          <div class="mode-icon">📘</div>
+          <h2>Chế độ Ôn tập</h2>
+          <p>Hiện đúng/sai ngay khi chọn đáp án, có tìm kiếm từ khóa, lọc theo trạng thái và tự động chuyển câu.</p>
+          <span class="mode-badge">100 câu • Xem đáp án ngay</span>
+        </button>
+
+        <button class="mode-card accent-card" onclick="openExamModal()">
+          <div class="mode-icon">⏱️</div>
+          <h2>Chế độ Thi thử</h2>
+          <p>Chọn số câu (40 / 50 / 100), thời gian đếm ngược, nộp bài chấm điểm thang 10 và xem lại toàn bộ bài làm.</p>
+          <span class="mode-badge">Có bấm giờ & chấm điểm</span>
+        </button>
+
+        <button class="mode-card" onclick="startWrongReview()">
+          <div class="mode-icon">🎯</div>
+          <h2>Chế độ Ôn câu sai</h2>
+          <p>Lọc riêng những câu bạn từng làm sai (lưu trong trình duyệt) để tập trung luyện lại đến khi nhớ.</p>
+          <span class="mode-badge" id="badgeWrongCount">0 câu cần ôn lại</span>
+        </button>
+
+        <button class="mode-card" onclick="openQuickReview()">
+          <div class="mode-icon">✏️</div>
+          <h2>Xem nhanh & Sửa đáp án</h2>
+          <p>Xem toàn bộ 100 câu kèm đáp án đúng, tự sửa đáp án theo file Word gốc và tải file index.html mới.</p>
+          <span class="mode-badge">Hỗ trợ xuất index.html</span>
+        </button>
+      </div>
+
+      <div class="options-panel">
+        <div class="toggles">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShuffleQ" onchange="saveSettings()" />
+            Trộn thứ tự câu hỏi
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShuffleOpt" onchange="saveSettings()" />
+            Trộn đáp án A/B/C/D
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkAutoNext" onchange="saveSettings()" />
+            Tự chuyển câu (Ôn tập)
+          </label>
+        </div>
+        <button class="btn btn-sm" onclick="confirmResetAll()">Làm lại toàn bộ (Reset)</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ (Practice / Exam / Wrong Review) -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-layout">
+        <div>
+          <!-- Toolbar -->
+          <div class="quiz-toolbar">
+            <div class="toolbar-row">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong id="modeTitleLabel" style="font-size:14px;">Chế độ Ôn tập</strong>
+                <span class="timer-pill" id="examTimer" style="display:none;">⏱ 60:00</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-ok btn-sm" id="btnSubmitExam" style="display:none;" onclick="confirmSubmitExam()">Nộp bài</button>
+                <button class="btn btn-sm" onclick="resetCurrentSession()">Làm lại</button>
+                <button class="btn btn-sm mobile-sheet-trigger" onclick="openNavSheet()">☰ Bảng câu</button>
+              </div>
+            </div>
+
+            <div class="toolbar-row" id="practiceFilterRow">
+              <input type="text" class="search-input" id="quizSearch" placeholder="Tìm từ khóa hoặc số câu..." oninput="applyFilters()" />
+              <select class="filter-select" id="quizFilter" onchange="applyFilters()">
+                <option value="all">Tất cả</option>
+                <option value="unanswered">Chưa làm</option>
+                <option value="answered">Đã làm</option>
+                <option value="wrong">Làm sai</option>
+                <option value="bookmarked">Đã đánh dấu</option>
+              </select>
+            </div>
+
+            <div class="progress-bar-bg" style="height:6px;">
+              <div class="progress-bar-fill" id="quizProgressBar" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <!-- Exam Result Banner -->
+          <div id="resultBanner" class="result-banner" style="display:none;">
+            <div style="font-size:14px;font-weight:700;">Kết quả bài thi thử</div>
+            <div class="result-score" id="resultScoreText">0.00 / 10</div>
+            <div class="result-detail" id="resultDetailText"></div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="q-card" id="questionCard">
+            <div class="q-meta">
+              <div class="q-badges">
+                <span class="badge" id="qCounterBadge">Câu 1 / 100</span>
+                <span class="badge badge-muted" id="qOrigBadge">Câu gốc #1</span>
+              </div>
+              <button class="bm-btn" id="btnBookmark" onclick="toggleBookmark()">☆ Đánh dấu</button>
+            </div>
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+            <div class="feedback" id="feedbackBox" style="display:none;"></div>
+            <div class="verify-note" id="verifyNoteBox" style="display:none;">
+              Lưu ý: Vui lòng đối chiếu lại ngày ban hành Chỉ thị 07-CT/TW theo đáp án tô đậm/gạch chân trong file Word gốc (có thể đổi trực tiếp ở mục Xem nhanh &amp; Sửa đáp án).
+            </div>
+          </div>
+
+          <!-- Prev / Next -->
+          <div class="q-nav-row">
+            <button class="btn" id="btnPrev" onclick="prevQuestion()">← Câu trước</button>
+            <span id="visibleIndicator" style="font-size:13px;font-weight:600;color:var(--text-muted);">1 / 100</span>
+            <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Câu tiếp →</button>
+          </div>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);text-align:center;">
+            Mẹo phím tắt: A–D hoặc 1–4 để chọn đáp án • Mũi tên Trái/Phải để chuyển câu.
+          </div>
+        </div>
+
+        <!-- Navigator Sidebar / Mobile Sheet -->
+        <div class="sheet-overlay" id="sheetOverlay" onclick="closeNavSheet()"></div>
+        <aside class="nav-panel" id="navPanel">
+          <div class="nav-panel-head">
+            <h3>Bảng điều hướng câu</h3>
+            <button class="btn btn-sm sheet-close" onclick="closeNavSheet()">Đóng</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--surface-alt);border:1px solid var(--border);"></i>Chưa làm</span>
+            <span><i class="dot" style="background:var(--ok);"></i>Đúng</span>
+            <span><i class="dot" style="background:var(--err);"></i>Sai</span>
+            <span><i class="dot" style="background:var(--primary);"></i>Đã chọn</span>
+            <span><i class="dot" style="background:#f59e0b;border-radius:50%;"></i>Đánh dấu</span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUICK REVIEW & EDIT ANSWERS -->
+    <section id="viewReview" class="view">
+      <div class="review-header">
+        <div>
+          <h2 style="font-size:17px;margin-bottom:2px;">Xem nhanh &amp; Sửa đáp án (100 câu)</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);">Bấm vào phương án bất kỳ để đổi đáp án đúng (tự lưu localStorage).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" class="search-input" id="reviewSearch" placeholder="Tìm nhanh câu hỏi..." oninput="renderReviewList()" />
+          <button class="btn btn-accent btn-sm" onclick="downloadIndexHtml()">⬇ Tải file index.html</button>
+          <button class="btn btn-sm" onclick="resetCustomAnswers()">Khôi phục đáp án gốc</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+  </main>
+
+  <!-- Exam Setup Modal -->
+  <div class="modal-backdrop" id="examModal">
+    <div class="modal-box">
+      <h3>Thiết lập bài Thi thử</h3>
+      <div class="field">
+        <label>Số lượng câu hỏi</label>
+        <div class="chip-group" id="examCountChips">
+          <button class="chip" data-val="40" onclick="selectExamChip('count', 40)">40 câu</button>
+          <button class="chip active" data-val="50" onclick="selectExamChip('count', 50)">50 câu</button>
+          <button class="chip" data-val="100" onclick="selectExamChip('count', 100)">100 câu</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Thời gian làm bài</label>
+        <div class="chip-group" id="examTimeChips">
+          <button class="chip" data-val="45" onclick="selectExamChip('time', 45)">45 phút</button>
+          <button class="chip active" data-val="60" onclick="selectExamChip('time', 60)">60 phút</button>
+          <button class="chip" data-val="90" onclick="selectExamChip('time', 90)">90 phút</button>
+          <button class="chip" data-val="0" onclick="selectExamChip('time', 0)">Không giới hạn</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="btn" onclick="closeExamModal()">Hủy</button>
+        <button class="btn btn-accent" onclick="startExam()">Bắt đầu thi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (thay cho confirm/alert) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Xác nhận</h3>
+      <p id="confirmMessage" style="font-size:14px;color:var(--text-muted);margin-bottom:16px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" onclick="closeConfirmModal()">Hủy</button>
+        <button class="btn btn-accent" id="confirmOkBtn">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="questionsDataScript">
+    const BASE_QUESTIONS = [
+      { id: 1, q: "“Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động”, luận điểm trên lần đầu tiên được Đảng Cộng sản Việt Nam khẳng định tại Đại hội Đảng toàn quốc lần thứ mấy?", opts: ["Lần thứ IV (1976)", "Lần thứ V (1981)", "Lần thứ VI (1986)", "Lần thứ VII (1991)"], ans: 3 },
+      { id: 2, q: "Nội dung cốt lõi của tư tưởng Hồ Chí Minh là:", opts: ["Độc lập dân tộc gắn liền với chủ nghĩa xã hội", "Giải phóng dân tộc", "Giải phóng giai cấp", "Giải phóng con người"], ans: 0 },
+      { id: 3, q: "Nghị quyết 24C/18.65 tôn vinh Chủ tịch Hồ Chí Minh là Anh hùng giải phóng dân tộc và Danh nhân văn hóa kiệt xuất được UNESCO thông qua vào năm:", opts: ["Năm 1969", "Năm 1975", "Năm 1987", "Năm 1990"], ans: 2 },
+      { id: 4, q: "Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:", opts: ["Lòng nhân ái, đức hy sinh của Hồi giáo.", "Các giá trị văn hóa tiến bộ của thời kỳ Phục hưng.", "Giá trị truyền thống dân tộc.", "Văn hóa Phục hưng"], ans: 2 },
+      { id: 5, q: "Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:", opts: ["Tinh hoa văn hóa nhân loại.", "Các giá trị văn hóa tiến bộ của thời kỳ Phục hưng.", "Toàn bộ tư tưởng của các nhà khai sáng.", "Lòng nhân ái, đức hy sinh của Hồi giáo."], ans: 0 },
+      { id: 6, q: "Điếu văn của Ban Chấp hành Trung ương Đảng Lao động Việt Nam năm 1969 khẳng định: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ CHỦ TỊCH, người anh hùng giải phóng dân tộc vĩ đại, và chính Người đã làm ....... dân tộc ta, nhân dân ta và non sông đất nước ta”. Từ còn thiếu là:", opts: ["Nổi tiếng", "Nâng tầm", "Rạng danh", "Rạng rỡ"], ans: 3 },
+      { id: 7, q: "Ngày 21/6/1925, tờ báo do Hồ Chí Minh sáng lập xuất bản số đầu tiên, đánh dấu sự ra đời của nền báo chí cách mạng Việt Nam. Tờ báo đó là:", opts: ["Báo Thanh niên", "Báo Người cùng khổ (Le Paria)", "Báo Nhân dân", "Báo Tuổi trẻ"], ans: 0 },
+      { id: 8, q: "“Luận cương của V. I. Lênin làm cho tôi rất cảm động, phấn khởi, sáng tỏ, tin tưởng biết bao. Tôi vui mừng đến phát khóc lên. Ngồi một mình trong buồng mà tôi nói to lên như đang nói trước quần chúng đông đảo: Hỡi ...... bị đọa đầy đau khổ, đây là cái cần thiết cho chúng ta, đây là con đường giải phóng của chúng ta”. Từ còn thiếu là:", opts: ["Nhân dân", "Người dân", "Đồng bào", "Anh em"], ans: 2 },
+      { id: 9, q: "Giai đoạn tìm tòi con đường cứu nước, giải phóng dân tộc của Chủ tịch Hồ Chí Minh được tính từ:", opts: ["1890 - 1911", "1911 - 1920", "1921 - 1930", "1930 - 1941"], ans: 1 },
+      { id: 10, q: "Giai đoạn hình thành cơ bản tư tưởng về con đường cách mạng Việt Nam của Chủ tịch Hồ Chí Minh được tính từ:", opts: ["1911 - 1920", "1921 - 1930", "1930 - 1941", "1941 - 1969"], ans: 1 },
+      { id: 11, q: "Giai đoạn hình thành tư tưởng yêu nước và chí hướng cứu nước của Chủ tịch Hồ Chí Minh được tính từ:", opts: ["1890 - 1911", "1911 - 1920", "1921 - 1930", "1930 - 1941"], ans: 0 },
+      { id: 12, q: "Giai đoạn vượt qua thử thách, kiên trì giữ vững lập trường cách mạng của Chủ tịch Hồ Chí Minh được tính từ:", opts: ["1911 - 1920", "1921 - 1930", "1930 - 1941", "1941 - 1969"], ans: 2 },
+      { id: 13, q: "Giai đoạn tư tưởng Hồ Chí Minh tiếp tục phát triển hoàn thiện được tính từ:", opts: ["1911 - 1920", "1921 - 1930", "1930 - 1941", "1941 - 1969"], ans: 3 },
+      { id: 14, q: "Nguồn gốc quyết định bản chất tư tưởng Hồ Chí Minh là:", opts: ["Giá trị truyền thống dân tộc", "Chủ nghĩa Mác - Lênin", "Tinh hoa văn hóa nhân loại", "Phẩm chất cá nhân Hồ Chí Minh"], ans: 1 },
+      { id: 15, q: "Năm 1925, Hồ Chí Minh đã cải tổ Tâm Tâm xã thành tổ chức:", opts: ["Hội Việt Nam Cách mạng thanh niên", "Đảng Phục Việt", "Đảng Hưng Nam", "Việt Nam Quốc dân Đảng"], ans: 0 },
+      { id: 16, q: "Trong Thư gửi các bạn thanh niên ngày 17/8/1947, Chủ tịch Hồ Chí Minh viết: “Thanh niên là ......... của nước nhà. Thật vậy nước nhà thịnh hay suy, yếu hay mạnh một phần lớn là do các thanh niên”. Điền từ còn thiếu:", opts: ["Người chủ tương lai", "Thế hệ tương lai", "Lực lượng hùng hậu", "Lực lượng cách mạng"], ans: 0 },
+      { id: 17, q: "Lãnh tụ Nguyễn Ái Quốc đi tìm đường cứu nước khi nào?", opts: ["Ngày 5/6/1910", "Ngày 6/5/1911", "Ngày 5/6/1911", "Ngày 19/5/1911"], ans: 2 },
+      { id: 18, q: "Khi xuống con tàu Latusơ Tơrêvin đi tìm đường cứu nước, Bác Hồ lấy tên gọi là:", opts: ["Nguyễn Sinh Cung", "Nguyễn Tất Thành", "Nguyễn Ái Quốc", "Văn Ba"], ans: 3 },
+      { id: 19, q: "Hoàn thành câu nói nổi tiếng của Chủ tịch Hồ Chí Minh: “Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ .........”.", opts: ["Một công lớn học tập của các em", "Một phần lớn ở công học tập của các em", "Một phần lớn công học tập các em", "Một phần công lớn học tập của các em"], ans: 1 },
+      { id: 20, q: "Nguyễn Ái Quốc đọc “Sơ thảo lần thứ nhất Luận cương về những vấn đề dân tộc và vấn đề thuộc địa” của Lênin khi nào? Ở đâu?", opts: ["7/1920 - Liên Xô", "7/1920 - Pháp", "7/1920 - Trung Quốc", "7/1920 - Anh"], ans: 1 },
+      { id: 21, q: "Khi giải thích về con đường đến với chủ nghĩa Mác - Lênin, Chủ tịch Hồ Chí Minh viết: “Lúc đầu, chính là ...... chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba”. Hãy điền vào chỗ còn thiếu:", opts: ["Chủ nghĩa Mác", "Lòng yêu nước", "Chủ nghĩa dân tộc", "Chủ nghĩa yêu nước"], ans: 3 },
+      { id: 22, q: "Sau 30 năm tìm đường cứu nước, Lãnh tụ Nguyễn Ái Quốc đã trở về Tổ quốc vào ngày:", opts: ["Ngày 28/01/1941", "Ngày 08/02/1943", "Ngày 28/01/1942", "Ngày 08/02/1944"], ans: 0 },
+      { id: 23, q: "Hoàn thành luận điểm nổi tiếng của Chủ tịch Hồ Chí Minh: “Nếu nước được ..... mà dân không hưởng hạnh phúc tự do, thì ...... cũng chẳng có nghĩa lý gì”:", opts: ["Độc lập", "Tự do", "Giải phóng", "Hòa bình"], ans: 0 },
+      { id: 24, q: "Tại cuộc họp đầu tiên của Ủy ban nghiên cứu kế hoạch cứu quốc ngày 10/1/1946, Chủ tịch Hồ Chí Minh nêu rõ: “Dân chỉ biết rõ giá trị của tự do, của độc lập khi mà dân được ......”. Từ còn thiếu là:", opts: ["Vui vẻ, hạnh phúc", "Học hành đầy đủ", "Quan tâm, kính trọng", "Ăn no, mặc đủ"], ans: 3 },
+      { id: 25, q: "Chủ tịch Hồ Chí Minh đã từng dạy học ở ngôi trường nào?", opts: ["Trường Tiểu học Vinh", "Trường Pháp Việt Đông Ba (Huế)", "Trường Quốc học Huế", "Trường Dục Thanh (Phan Thiết)"], ans: 3 },
+      { id: 26, q: "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải:", opts: ["Đi theo con đường của các bậc tiền bối", "Đi theo con đường của cách mạng Pháp", "Đi theo con đường cách mạng vô sản", "Đi theo con đường Cách mạng Mỹ"], ans: 2 },
+      { id: 27, q: "Cách mạng giải phóng dân tộc muốn thắng lợi phải:", opts: ["Có nhiều người giỏi", "Có Đảng của giai cấp công nhân lãnh đạo", "Có một cá nhân xuất sắc lãnh đạo", "Tất cả đều đúng"], ans: 1 },
+      { id: 28, q: "Cách mạng giải phóng dân tộc là sự nghiệp đoàn kết của:", opts: ["Giai cấp công nhân", "Giai cấp công nhân và nông dân", "Toàn dân, trên cơ sở liên minh công - nông", "Các dân tộc thuộc địa"], ans: 2 },
+      { id: 29, q: "Cách mạng giải phóng dân tộc muốn thắng lợi cần phải:", opts: ["Tiến hành chủ động và sáng tạo", "Dựa vào sự thắng lợi ở các nước thuộc địa khác", "Dựa vào thắng lợi ở chính quốc", "Dựa vào sự giúp đỡ của các nước"], ans: 0 },
+      { id: 30, q: "Cách mạng giải phóng dân tộc muốn thắng lợi phải:", opts: ["Ám sát những tên ác ôn", "Sử dụng bạo lực cách mạng", "Tiến hành đấu tranh nghị trường", "Thực hiện đấu tranh ôn hòa"], ans: 1 },
+      { id: 31, q: "Bạo lực cách mạng theo tư tưởng Hồ Chí Minh là:", opts: ["Đấu tranh chính trị", "Đấu tranh vũ trang", "Kết hợp đấu tranh chính trị với đấu tranh vũ trang", "Bạo động ám sát cá nhân"], ans: 2 },
+      { id: 32, q: "“Trong lúc này, thời cơ thuận lợi đã tới. Dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập”. Hồ Chí Minh đã trực tiếp chỉ thị điều đó cho đồng chí:", opts: ["Võ Nguyên Giáp", "Trường Chinh", "Phạm Văn Đồng", "Vũ Kỳ"], ans: 0 },
+      { id: 33, q: "Năm 1944, Hồ Chí Minh đã ra chỉ thị thành lập Đội:", opts: ["Việt Nam Tuyên truyền Giải phóng quân", "Việt Nam Giải phóng quân", "Giải phóng quân Việt Nam", "Việt Nam Cứu quốc quân"], ans: 0 },
+      { id: 34, q: "Bản Yêu sách của nhân dân An Nam được Nguyễn Ái Quốc gửi tới Hội nghị Vécxây vào thời gian nào?", opts: ["Ngày 18/06/1917", "Ngày 18/06/1919", "Ngày 18/06/1920", "Ngày 18/06/1921"], ans: 1 },
+      { id: 35, q: "Hồ Chí Minh đã dùng hình tượng nào để nói về chủ nghĩa đế quốc?", opts: ["Con đỉa hai vòi", "Con bạch tuộc", "Con chim đại bàng", "Con rắn độc"], ans: 0 },
+      { id: 36, q: "Trả lời phỏng vấn năm 1946, Chủ tịch Hồ Chí Minh đã khẳng định ham muốn tột bậc của Người là:", opts: ["Nước ta được hoàn toàn độc lập", "Dân ta được hoàn toàn tự do", "Đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành", "Tất cả đáp án"], ans: 3 },
+      { id: 37, q: "“Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi”. Luận điểm trên được Chủ tịch Hồ Chí Minh đề cập đến trong tác phẩm:", opts: ["Thư gửi Ủy ban nhân dân các Kỳ, tỉnh, huyện và làng 1945", "Thư gửi đồng bào Nam Bộ 1946", "Sửa đổi lối làm việc 1947", "Di chúc 1969"], ans: 1 },
+      { id: 38, q: "Điền từ vào chỗ trống theo tư tưởng Hồ Chí Minh: “Cách mệnh trước hết phải có đảng cách mệnh, để trong thì ....... dân chúng, ngoài thì liên lạc với các dân tộc bị áp bức và vô sản giai cấp mọi nơi”.", opts: ["Tập hợp và lãnh đạo", "Vận động và tổ chức", "Tập hợp và giác ngộ", "Tổ chức và lãnh đạo"], ans: 1 },
+      { id: 39, q: "Năm 1923, một nhà thơ Liên Xô khi gặp Bác Hồ đã viết: “Từ ....... tỏa ra một nền văn hóa, không phải là văn hóa Châu Âu, mà có lẽ là một nền văn hóa của tương lai”. Nhà thơ gợi Bác Hồ khi ấy là:", opts: ["Văn Ba", "Nguyễn Tất Thành", "Nguyễn Ái Quốc", "Hồ Chí Minh"], ans: 2 },
+      { id: 40, q: "Theo tư tưởng Hồ Chí Minh:", opts: ["Cách mạng giải phóng dân tộc (CMGPDT) phụ thuộc hoàn toàn vào CMVS ở chính quốc", "CMGPDT diễn ra và giành thắng lợi đồng thời với CMVS ở chính quốc", "CMGPDT không có khả năng nổ ra và giành thắng lợi trước CMVS ở chính quốc", "CMGPDT cần được tiến hành chủ động, sáng tạo và có khả năng thắng lợi trước CMVS ở chính quốc"], ans: 3 },
+      { id: 41, q: "Theo Hồ Chí Minh: “Công cuộc giải phóng anh em chỉ có thể thực hiện bằng sự nỗ lực của .......”:", opts: ["Giai cấp công nhân", "Nhân dân lao động", "Bản thân anh em", "Cả dân tộc"], ans: 2 },
+      { id: 42, q: "Luận điểm nổi tiếng: “Không có gì quý hơn độc lập, tự do” được Hồ Chí Minh nói trong:", opts: ["Đường kách mệnh 1927", "Tuyên ngôn độc lập 1945", "Lời kêu gọi toàn quốc kháng chiến 1946", "Lời kêu gọi đồng bào, chiến sĩ cả nước 1966"], ans: 3 },
+      { id: 43, q: "Năm 1951, Hồ Chí Minh chỉ rõ mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là:", opts: ["Thực hiện đại đoàn kết toàn dân tộc", "Đoàn kết toàn dân, xây dựng đất nước", "Đoàn kết toàn dân, phụng sự Tổ quốc", "Hòa bình, độc lập, thống nhất, giàu mạnh"], ans: 2 },
+      { id: 44, q: "“Đảng có vững cách mạng mới thành công, cũng như người cầm lái có vững thuyền mới chạy”. Đó là khẳng định của Hồ Chí Minh trong tác phẩm:", opts: ["Đường kách mệnh 1927", "Tuyên ngôn độc lập 1945", "Lời kêu gọi toàn quốc kháng chiến 1946", "Lời kêu gọi đồng bào, chiến sĩ cả nước 1966"], ans: 0 },
+      { id: 45, q: "Trước khi rời bến Nhà Rồng, Nguyễn Tất Thành đã nói với bạn của mình: “Tôi muốn đi ra nước ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ ........”. Hoàn thành câu nói trên:", opts: ["Truyền đạt lại cho đồng bào chúng ta", "Trở về giúp đồng bào chúng ta", "Lên kế hoạch giúp đồng bào chúng ta", "Chiến đấu chống lại kẻ thù của chúng ta"], ans: 1 },
+      { id: 46, q: "Trong cuộc họp Hội đồng Chính phủ ngày 29/12/1966, Chủ tịch Hồ Chí Minh nêu lên luận điểm: “Không sợ thiếu, chỉ sợ không ......; Không sợ nghèo, chỉ sợ lòng dân không ......”. Điền từ còn thiếu:", opts: ["Công bằng ... vui", "Có tiền ... yên", "Công bằng ... yên", "Biết làm ... quan tâm"], ans: 2 },
+      { id: 47, q: "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội thì trước hết cần có:", opts: ["Khoa học kỹ thuật hiện đại", "Lực lượng sản xuất phát triển", "Cơ sở vật chất kỹ thuật", "Những con người xã hội chủ nghĩa"], ans: 3 },
+      { id: 48, q: "Theo tư tưởng Hồ Chí Minh, động lực chủ yếu của sự phát triển đất nước là:", opts: ["Khoa học kỹ thuật", "Đại đoàn kết toàn dân tộc", "Tài chính", "Đoàn kết quốc tế"], ans: 1 },
+      { id: 49, q: "Hồ Chí Minh đã chỉ ra các lực cản đi lên chủ nghĩa xã hội, đó là: Chủ nghĩa thực dân, thói quen truyền thống lạc hậu và .........", opts: ["Giặc đói", "Giặc dốt", "Giặc ngoại xâm", "Chủ nghĩa cá nhân"], ans: 3 },
+      { id: 50, q: "Theo tư tưởng Hồ Chí Minh, chế độ chính trị mà chúng ta xây dựng là chế độ:", opts: ["Do giai cấp công nhân làm chủ", "Do giai cấp nông dân làm chủ", "Do nhân dân lao động làm chủ", "Do Đảng Cộng sản làm chủ"], ans: 2 },
+      { id: 51, q: "Theo Hồ Chí Minh, nền kinh tế mà chúng ta xây dựng phải được tạo lập trên cơ sở:", opts: ["Nông nghiệp hiện đại", "Công nghiệp hiện đại", "Khoa học kỹ thuật tiên tiến", "Tất cả"], ans: 3 },
+      { id: 52, q: "Theo Hồ Chí Minh, động lực quan trọng và bao trùm nhất của CNXH là:", opts: ["Vốn", "Tài nguyên thiên nhiên", "Con người", "Khoa học kỹ thuật"], ans: 2 },
+      { id: 53, q: "“Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước”. Câu nói nổi tiếng trên được Chủ tịch Hồ Chí Minh nói vào ngày, tháng, năm nào?", opts: ["Ngày 02/9/1945", "Ngày 03/9/1945", "Ngày 19/5/1954", "Ngày 19/9/1954"], ans: 3 },
+      { id: 54, q: "Muốn phát huy động lực của chủ nghĩa xã hội, theo Hồ Chí Minh cần phải chống:", opts: ["Chủ nghĩa cá nhân, tham ô, lãng phí, quan liêu", "Chia rẽ, bè phái, mất đoàn kết, vô kỷ luật, chủ quan, bảo thủ, giáo điều, lười biếng", "Chủ nghĩa đế quốc thực dân", "Tất cả"], ans: 3 },
+      { id: 55, q: "Kế thừa quan điểm của chủ nghĩa Mác - Lênin, có mấy con đường quá độ lên CNXH?", opts: ["2 con đường", "3 con đường", "4 con đường", "5 con đường"], ans: 0 },
+      { id: 56, q: "Theo Hồ Chí Minh, đặc điểm cơ bản nhất của nước ta trong thời kỳ quá độ là:", opts: ["Từ một nước nông nghiệp lạc hậu tiến thẳng lên CNXH không trải qua giai đoạn phát triển TBCN", "Bị chiến tranh tàn phá nặng nề", "Từ một nước thuộc địa nửa phong kiến", "Tất cả đều đúng"], ans: 0 },
+      { id: 57, q: "Chủ tịch Hồ Chí Minh về thăm Hải Phòng lần đầu tiên khi nào?", opts: ["20/10/1941", "20/10/1944", "20/10/1945", "20/10/1946"], ans: 3 },
+      { id: 58, q: "Nội dung nào sau đây được coi là vấn đề “cốt tử” trong xây dựng Đảng?", opts: ["Xây dựng và thực hiện nghị quyết", "Xây dựng và phát triển Đảng viên", "Củng cố lập trường chính trị", "Xây dựng đường lối chính trị"], ans: 3 },
+      { id: 59, q: "Theo Hồ Chí Minh khi thực hiện bước đi trong thời kỳ TKQĐ, chúng ta phải thực hiện phương châm:", opts: ["Tuần tự, dần dần, từ thấp đến cao", "Tiến nhanh, mạnh, vững chắc lên chủ nghĩa xã hội", "Tránh tư tưởng chủ quan, nóng vội, phù hợp với thực tiễn, hợp lòng dân", "Tất cả đáp án"], ans: 3 },
+      { id: 60, q: "Theo Hồ Chí Minh, về bước đi trong thời kỳ quá độ, chúng ta phải:", opts: ["Đi theo bước đi của các nước xã hội chủ nghĩa", "Căn cứ vào đặc điểm lịch sử cụ thể của nước ta, từ đó có bước đi phù hợp", "Căn cứ vào đặc điểm lịch sử cụ thể của nước ta, từ đó có bước đi phù hợp, đi bước nào vững chắc bước ấy", "Đi theo các nước tư bản"], ans: 2 },
+      { id: 61, q: "Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp giữa:", opts: ["Chủ nghĩa Mác - Lênin với phong trào công nhân", "Chủ nghĩa Mác - Lênin với phong trào nông dân", "Chủ nghĩa Mác - Lênin với phong trào yêu nước", "Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước"], ans: 3 },
+      { id: 62, q: "Tác phẩm nào sau đây không phải của Hồ Chí Minh?", opts: ["Kháng chiến nhất định thắng lợi", "Bản án chế độ thực dân Pháp", "Đường kách mệnh", "Đời sống mới"], ans: 0 },
+      { id: 63, q: "Đảng Cộng sản Việt Nam là Đảng của giai cấp công nhân, của nhân dân lao động và của toàn dân tộc. Điều này khẳng định:", opts: ["Vai trò của Đảng", "Lợi ích của Đảng", "Lý tưởng của Đảng", "Bản chất của Đảng"], ans: 3 },
+      { id: 64, q: "Nguyên tắc xây dựng Đảng này được Hồ Chí Minh coi như là “thang thuốc” để chữa các “bệnh” trong Đảng. Nguyên tắc đó là:", opts: ["Tập trung dân chủ", "Kỷ luật nghiêm minh tự giác", "Tự phê bình và phê bình", "Đoàn kết thống nhất trong Đảng"], ans: 2 },
+      { id: 65, q: "Theo tư tưởng Hồ Chí Minh, luận điểm Đảng Cộng sản là nhân tố quyết định hàng đầu để đưa cách mạng Việt Nam đi đến thắng lợi là xác định:", opts: ["Quyền lực của Đảng", "Vai trò lãnh đạo của Đảng", "Nhiệm vụ của Đảng", "Mục đích của Đảng"], ans: 1 },
+      { id: 66, q: "Trong thư gửi các cán bộ, thầy cô giáo và học sinh nhân dịp năm học mới, Chủ tịch Hồ Chí Minh viết: “Dù khó khăn đến đâu cũng phải tiếp tục thi đua dạy tốt và học tốt”. Năm đó là:", opts: ["1945", "1950", "1968", "1969"], ans: 2 },
+      { id: 67, q: "Khi xác định lực lượng của khối đại đoàn kết toàn dân tộc, Chủ tịch Hồ Chí Minh chỉ rõ: “Ta đoàn kết để đấu tranh cho thống nhất và độc lập của Tổ quốc, ta còn phải đoàn kết để xây dựng nước nhà. Ai có tài, có đức, có sức, có ...... thì ta đoàn kết với họ”. Hoàn thành phần còn thiếu:", opts: ["Lòng phụng sự Tổ quốc và phục vụ nhân dân", "Đạo đức trong sáng", "Ý chí cách mạng", "Lòng yêu nước"], ans: 0 },
+      { id: 68, q: "“Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của ta”. Đây là khẳng định của Chủ tịch Hồ Chí Minh trong tác phẩm:", opts: ["Tuyên ngôn độc lập", "Đời sống mới", "Báo cáo chính trị tại Đại hội đại biểu toàn quốc lần thứ II của Đảng", "Di chúc"], ans: 2 },
+      { id: 69, q: "Trong Sửa đổi lối làm việc, Hồ Chí Minh coi “Cán bộ là ...... của mọi công việc”. Từ còn thiếu là:", opts: ["Cái tay", "Cái chân", "Cái ngọn", "Cái gốc"], ans: 3 },
+      { id: 70, q: "Hồ Chí Minh nhấn mạnh: “Điểm này mà thực hiện tốt thì đẻ ra con cháu đều tốt”. Điểm đó là:", opts: ["Đại đoàn kết toàn dân tộc", "Lòng yêu nước nồng nàn", "Tinh thần chiến đấu anh dũng", "Sự giúp đỡ của bè bạn thế giới"], ans: 0 },
+      { id: 71, q: "Trong tư tưởng Hồ Chí Minh, nền tảng của khối đại đoàn kết dân tộc là:", opts: ["Liên minh công-nông", "Liên minh công-nông, lao động trí óc", "Liên minh công-nông và tư sản", "Liên minh công-nông và địa chủ"], ans: 1 },
+      { id: 72, q: "Trong Tuyên ngôn độc lập, Hồ Chí Minh đã khẳng định quyết tâm của nhân dân ta: “Toàn thể dân tộc Việt Nam quyết đem ..... để giữ vững quyền tự do, độc lập ấy”. Điền vào chỗ trống:", opts: ["Toàn bộ sức lực", "Tất cả tinh thần và lực lượng", "Tính mạng và của cải", "Tất cả tinh thần và lực lượng, tính mạng và của cải"], ans: 3 },
+      { id: 73, q: "Theo tư tưởng Hồ Chí Minh, Đảng Cộng sản Việt Nam vừa là người lãnh đạo, vừa là người ........ của nhân dân. Từ còn thiếu là:", opts: ["Giúp việc thật tận tụy", "Chỉ huy thật sáng suốt", "Đầy tớ thật trung thành", "Bảo vệ thật trung kiên"], ans: 2 },
+      { id: 74, q: "“Dân vận khéo, việc gì cũng thành công”. Luận điểm trên được Hồ Chí Minh đề cập đến trong tác phẩm:", opts: ["Dân vận", "Sửa đổi lối làm việc", "Đạo đức cách mạng", "Di chúc"], ans: 0 },
+      { id: 75, q: "Chủ tịch Hồ Chí Minh nhấn mạnh: “Đảng ta là một Đảng cầm quyền. Mỗi đảng viên và cán bộ phải thật sự thấm nhuần đạo đức cách mạng, thật sự cần kiệm liêm chính, chí công vô tư”. Luận điểm trên được Hồ Chí Minh đề cập đến trong tác phẩm nào?", opts: ["Đường kách mệnh 1927", "Đời sống mới 1947", "Đạo đức cách mạng 1958", "Di chúc 1969"], ans: 3 },
+      { id: 76, q: "Về chính sách ngoại giao của Việt Nam sau khi độc lập, Chủ tịch Hồ Chí Minh khẳng định: “Làm bạn với tất cả ...... và không gây thù oán với một ai”. Từ còn thiếu là:", opts: ["Các dân tộc", "Các nước xã hội chủ nghĩa", "Mọi nước dân chủ", "Các quốc gia khác"], ans: 2 },
+      { id: 77, q: "Khi nói về tinh thần đoàn kết quốc tế, Hồ Chí Minh đã viết: “Quan sơn muôn dặm một nhà, ....... đều là anh em!”. Điền từ vào chỗ trống:", opts: ["Lao động thế giới", "Bốn phương vô sản", "Vàng đen trắng đỏ", "Nhân dân thế giới"], ans: 1 },
+      { id: 78, q: "Chọn phương án đúng nhất điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Thi đua là yêu nước, yêu nước là thi đua. Và những người thi đua là những người......”", opts: ["Giỏi nhất", "Hăng hái nhất", "Yêu nước nhất", "Cách mạng nhất"], ans: 2 },
+      { id: 79, q: "Trong phiên họp đầu tiên của Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa, Chủ tịch Hồ Chí Minh đã nêu ra 6 nhiệm vụ cấp bách cần phải giải quyết. Phiên họp đó diễn ra vào:", opts: ["Ngày 02/9/1945", "Ngày 03/9/1945", "Ngày 04/9/1945", "Ngày 05/9/1945"], ans: 1 },
+      { id: 80, q: "Theo Hồ Chí Minh, “Nước ta là nước dân chủ, nghĩa là .....”:", opts: ["Nước nhà do nhân dân làm chủ", "Dân điều hành đất nước", "Dân có mọi quyền hành", "Dân quyết định mọi vấn đề của đất nước"], ans: 0 },
+      { id: 81, q: "Nhà nước của dân theo tư tưởng Hồ Chí Minh nghĩa là:", opts: ["Mọi quyền lực trong nhà nước và trong xã hội đều thuộc về nhân dân", "Công việc do dân quyết định", "Đại biểu do dân bầu ra", "Tất cả đều đúng"], ans: 3 },
+      { id: 82, q: "Nhà nước do dân theo tư tưởng Hồ Chí Minh nghĩa là:", opts: ["Dân lựa chọn đại biểu", "Dân ủng hộ, giúp đỡ, đóng thuế để nhà nước chi tiêu, hoạt động", "Dân có quyền kiểm soát, giám sát, bãi miễn nếu đại biểu không làm tròn sự uỷ thác của dân", "Tất cả đều đúng"], ans: 3 },
+      { id: 83, q: "Nhà nước vì dân theo tư tưởng Hồ Chí Minh là:", opts: ["Phục vụ vì lợi ích và nguyện vọng chính đáng của nhân dân", "Mọi chủ trương, chính sách, pháp luật đều xuất phát từ lợi ích của dân", "Nhà nước trong sạch, không có bất cứ một đặc quyền, đặc lợi nào", "Tất cả đều đúng"], ans: 3 },
+      { id: 84, q: "Một nhà nước pháp quyền có hiệu lực pháp lý mạnh mẽ theo tư tưởng Hồ Chí Minh phải là:", opts: ["Nhà nước hợp hiến, hợp pháp", "Nhà nước thượng tôn pháp luật", "Nhà nước pháp quyền nhân nghĩa", "Tất cả đều đúng"], ans: 3 },
+      { id: 85, q: "“Không có việc gì khó/ Chỉ sợ lòng không bền/ Đào núi và lấp biển/ Quyết chí ắt làm nên”. Câu thơ nổi tiếng trên được Hồ Chí Minh nói lần đầu vào:", opts: ["Năm 1945", "Năm 1946", "Năm 1950", "Năm 1969"], ans: 2 },
+      { id: 86, q: "Bàn về vai trò của Sức khỏe và Thể dục, Chủ tịch Hồ Chí Minh viết: “Giữ gìn dân chủ, xây dựng nước nhà, gây đời sống mới, việc gì cũng cần có sức khoẻ mới làm thành công. Mỗi một người dân yếu ớt, tức là cả nước yếu ớt, mỗi một người dân mạnh khoẻ tức là cả nước mạnh khoẻ... Dân cường thì quốc thịnh”. Luận điểm này được đăng trên:", opts: ["Báo Cứu quốc, ngày 27/3/1946", "Báo Sự thật, ngày 27/3/1948", "Báo Nhân dân, ngày 27/3/1954", "Báo Thanh niên, ngày 27/3/1969"], ans: 0 },
+      { id: 87, q: "Nói chuyện với Quân nhân học báo, Chủ tịch Hồ Chí Minh nhấn mạnh: “Học không bao giờ cùng. Học mãi để ...... mãi. Càng ....., càng thấy càng phải học thêm”. Từ còn thiếu là:", opts: ["Giỏi", "Tiến bộ", "Thành công", "Phát triển"], ans: 1 },
+      { id: 88, q: "Theo Hồ Chí Minh, muốn xây dựng đạo đức mới phải thực hiện nguyên tắc:", opts: ["Nói đi đôi với làm", "Xây đi đôi với chống", "Tu dưỡng đạo đức suốt đời", "Tất cả đều đúng"], ans: 3 },
+      { id: 89, q: "Điền vào phần còn thiếu theo quan điểm Hồ Chí Minh: “Trời có bốn mùa Xuân, Hạ, Thu, Đông. Đất có bốn phương Đông, Tây, Nam, Bắc. Người có......”:", opts: ["Bốn đức Cần, Kiệm, Liêm, Chính", "Tinh thần quốc tế trong sáng", "Phẩm chất trung với nước, hiếu với dân", "Yêu thương con người, sống có tình nghĩa"], ans: 0 },
+      { id: 90, q: "Hoàn thành luận điểm của Hồ Chí Minh, “Trong bầu trời không gì quý bằng ....... Trong thế giới không gì mạnh bằng lực lượng đoàn kết của .......”:", opts: ["Bạn bè", "Nhân dân", "Tình cảm", "Con người"], ans: 1 },
+      { id: 91, q: "Trong Bài nói tại lớp bồi dưỡng cán bộ lãnh đạo cấp huyện ngày 18/1/1967, Hồ Chí Minh khẳng định: “Dễ mười lần không dân cũng ......, Khó trăm lần dân liệu cũng xong”. Từ còn thiếu là:", opts: ["Mệt", "Khổ", "Chịu", "Bỏ"], ans: 2 },
+      { id: 92, q: "Trong thư gửi các họa sĩ nhân triển lãm hội họa 1951, Chủ tịch Hồ Chí Minh khẳng định: “Văn hóa nghệ thuật cũng là một mặt trận. Anh chị em là chiến sĩ trên mặt trận ấy”. Quan điểm trên của Hồ Chí Minh muốn đề cập đến:", opts: ["Vai trò của văn hóa nghệ thuật", "Đặc điểm của nghệ sĩ", "Vai trò của nhà nước", "Tất cả đều đúng"], ans: 0 },
+      { id: 93, q: "Ngày 28/11/1959, Chủ tịch Hồ Chí Minh viết bài trên báo Nhân dân và phát động:", opts: ["Tết thiếu nhi", "Tết trồng cây", "Tết Đoan ngọ", "Tất cả đáp án"], ans: 1 },
+      { id: 94, q: "Năm 1923, tạp chí Ogoniok (Ngọn lửa nhỏ) số 39 đã đăng bài về Nguyễn Ái Quốc, trong đó có viết: “Từ Nguyễn Ái Quốc tỏa ra một nền văn hóa, không phải là văn hóa châu Âu mà có lẽ là nền văn hóa của tương lai”. Tác giả của nhận xét đó là:", opts: ["Nhà văn Sơn Tùng", "Nhà nghiên cứu Êpghênhi Cabêlép", "Nhà thơ Xô viết Ôxip Mandenxtam", "V.I.Lênin"], ans: 2 },
+      { id: 95, q: "Trong thư gửi thanh niên và nhi đồng toàn quốc nhân dịp Tết sắp đến, Chủ tịch Hồ Chí Minh viết: “Một năm .... từ mùa xuân. Một đời .... từ tuổi trẻ. Tuổi trẻ là mùa xuân của xã hội”. Từ còn thiếu là:", opts: ["Bắt đầu", "Khởi đầu", "Bước đầu", "Mở đầu"], ans: 1 },
+      { id: 96, q: "Theo Hồ Chí Minh: “Sức có mạnh mới gánh được nặng và đi được xa. Người cách mạng phải có ..... làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang”.", opts: ["Sức khỏe", "Tài năng", "Tài năng và đức độ", "Đạo đức cách mạng"], ans: 3 },
+      { id: 97, q: "Theo Hồ Chí Minh: “Văn hóa phải soi đường cho ............. đi”", opts: ["Dân tộc", "Toàn dân", "Quốc dân", "Mọi người"], ans: 2 },
+      { id: 98, q: "Chủ tịch Hồ Chí Minh đã dạy: “Học để làm việc, ......., làm cán bộ”. Từ còn thiếu là:", opts: ["Làm cách mạng", "Phục vụ nhân dân", "Có trí thức", "Làm người"], ans: 3 },
+      { id: 99, q: "Khi nói về sự tu dưỡng đạo đức cách mạng, Chủ tịch Hồ Chí Minh đưa ra hình ảnh: “...... càng mài càng sáng, ...... càng luyện càng trong”. Từ còn thiếu là:", opts: ["Đá .... đồng", "Ngọc .... vàng", "Đức .... đạo", "Tâm .... trí"], ans: 1 },
+      { id: 100, q: "Chỉ thị 07-CT/TW về “Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới” được Bộ Chính trị ban hành vào ngày:", opts: ["Ngày 13/7/2026", "Ngày 05/6/2026", "Ngày 19/5/2026", "Ngày 27/7/2026"], ans: 2, verify: true }
+    ];
+  </script>
+
+  <script>
+    const LETTERS = ["A", "B", "C", "D"];
+    const LS_KEY = "vmu_tthcm_state_v2";
+
+    let state = {
+      theme: "light",
+      shuffleQ: false,
+      shuffleOpt: false,
+      autoNext: false,
+      practiceAnswers: {}, // { qId: origOptIndex }
+      wrongHistory: {},    // { qId: true }
+      bookmarks: {},       // { qId: true }
+      customAns: {}        // { qId: newOrigAnsIndex }
+    };
+
+    // Session state
+    let currentMode = "home"; // home | practice | exam | wrong | review
+    let sessionItems = [];    // [{ q, optOrder: [0,1,2,3] }]
+    let visibleIndices = [];  // indices in sessionItems
+    let currentPos = 0;       // position in visibleIndices
+    let sessionAnswers = {};  // { qId: origOptIndex }
+    let examSubmitted = false;
+    let examTimerId = null;
+    let examRemainSec = 0;
+    let examConfig = { count: 50, time: 60 };
+    let confirmCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {}
+      applyTheme();
+      document.getElementById("chkShuffleQ").checked = !!state.shuffleQ;
+      document.getElementById("chkShuffleOpt").checked = !!state.shuffleOpt;
+      document.getElementById("chkAutoNext").checked = !!state.autoNext;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      state.shuffleQ = document.getElementById("chkShuffleQ").checked;
+      state.shuffleOpt = document.getElementById("chkShuffleOpt").checked;
+      state.autoNext = document.getElementById("chkAutoNext").checked;
+      saveState();
+    }
+
+    function getCorrectAns(q) {
+      return state.customAns[q.id] !== undefined ? state.customAns[q.id] : q.ans;
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onOk;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function stopTimer() {
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      document.getElementById("btnHomeNav").style.display = viewId === "viewHome" ? "none" : "inline-flex";
+      closeNavSheet();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      currentMode = "home";
+      updateHomeStats();
+      switchView("viewHome");
+    }
+
+    function updateHomeStats() {
+      const total = BASE_QUESTIONS.length;
+      let answered = 0, correct = 0, wrong = 0;
+      BASE_QUESTIONS.forEach(q => {
+        const sel = state.practiceAnswers[q.id];
+        if (sel !== undefined) {
+          answered++;
+          if (sel === getCorrectAns(q)) correct++;
+          else wrong++;
+        }
+      });
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("homeProgressText").textContent = `${answered} / ${total} câu (${pct}%)`;
+      document.getElementById("homeProgressBar").style.width = `${pct}%`;
+      document.getElementById("homeCorrect").textContent = correct;
+      document.getElementById("homeWrong").textContent = wrong;
+      document.getElementById("homeBookmarked").textContent = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+      const wrongPoolCount = Object.keys(state.wrongHistory).filter(k => state.wrongHistory[k]).length;
+      document.getElementById("homeWrongPool").textContent = wrongPoolCount;
+      document.getElementById("badgeWrongCount").textContent = `${wrongPoolCount} câu cần ôn lại`;
+    }
+
+    function buildSessionItems(sourceQuestions) {
+      const list = state.shuffleQ ? shuffle(sourceQuestions) : [...sourceQuestions];
+      return list.map(q => ({
+        q,
+        optOrder: state.shuffleOpt ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3]
+      }));
+    }
+
+    // Modes
+    function startPractice() {
+      stopTimer();
+      currentMode = "practice";
+      examSubmitted = false;
+      sessionItems = buildSessionItems(BASE_QUESTIONS);
+      sessionAnswers = state.practiceAnswers;
+      document.getElementById("modeTitleLabel").textContent = "Chế độ Ôn tập";
+      document.getElementById("examTimer").style.display = "none";
+      document.getElementById("btnSubmitExam").style.display = "none";
+      document.getElementById("practiceFilterRow").style.display = "flex";
+      document.getElementById("resultBanner").style.display = "none";
+      document.getElementById("quizSearch").value = "";
+      document.getElementById("quizFilter").value = "all";
+      applyFilters(true);
+      switchView("viewQuiz");
+    }
+
+    function startWrongReview() {
+      const wrongList = BASE_QUESTIONS.filter(q => state.wrongHistory[q.id]);
+      if (wrongList.length === 0) {
+        showToast("Bạn chưa có câu nào từng làm sai!");
+        return;
+      }
+      stopTimer();
+      currentMode = "wrong";
+      examSubmitted = false;
+      sessionItems = buildSessionItems(wrongList);
+      sessionAnswers = {};
+      document.getElementById("modeTitleLabel").textContent = `Ôn câu sai (${wrongList.length} câu)`;
+      document.getElementById("examTimer").style.display = "none";
+      document.getElementById("btnSubmitExam").style.display = "none";
+      document.getElementById("practiceFilterRow").style.display = "flex";
+      document.getElementById("resultBanner").style.display = "none";
+      document.getElementById("quizSearch").value = "";
+      document.getElementById("quizFilter").value = "all";
+      applyFilters(true);
+      switchView("viewQuiz");
+    }
+
+    function openExamModal() {
+      document.getElementById("examModal").classList.add("open");
+    }
+
+    function closeExamModal() {
+      document.getElementById("examModal").classList.remove("open");
+    }
+
+    function selectExamChip(type, val) {
+      examConfig[type] = val;
+      const groupId = type === "count" ? "examCountChips" : "examTimeChips";
+      document.querySelectorAll(`#${groupId} .chip`).forEach(c => {
+        c.classList.toggle("active", Number(c.dataset.val) === val);
+      });
+    }
+
+    function startExam() {
+      closeExamModal();
+      stopTimer();
+      currentMode = "exam";
+      examSubmitted = false;
+      const pool = shuffle(BASE_QUESTIONS).slice(0, examConfig.count);
+      sessionItems = pool.map(q => ({
+        q,
+        optOrder: state.shuffleOpt ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3]
+      }));
+      sessionAnswers = {};
+      document.getElementById("modeTitleLabel").textContent = `Thi thử (${examConfig.count} câu)`;
+      document.getElementById("btnSubmitExam").style.display = "inline-flex";
+      document.getElementById("practiceFilterRow").style.display = "none";
+      document.getElementById("resultBanner").style.display = "none";
+
+      const timerEl = document.getElementById("examTimer");
+      if (examConfig.time > 0) {
+        examRemainSec = examConfig.time * 60;
+        timerEl.style.display = "inline-flex";
+        timerEl.textContent = `⏱ ${formatTime(examRemainSec)}`;
+        examTimerId = setInterval(() => {
+          examRemainSec--;
+          timerEl.textContent = `⏱ ${formatTime(Math.max(0, examRemainSec))}`;
+          if (examRemainSec <= 0) {
+            stopTimer();
+            submitExamNow(true);
+          }
+        }, 1000);
+      } else {
+        timerEl.style.display = "none";
+      }
+
+      visibleIndices = sessionItems.map((_, i) => i);
+      currentPos = 0;
+      renderQuizAll();
+      switchView("viewQuiz");
+    }
+
+    function confirmSubmitExam() {
+      const done = Object.keys(sessionAnswers).length;
+      const total = sessionItems.length;
+      openConfirmModal(
+        "Nộp bài thi thử",
+        `Bạn đã trả lời ${done}/${total} câu. Bạn có chắc chắn muốn nộp bài và chấm điểm không?`,
+        () => submitExamNow(false)
+      );
+    }
+
+    function submitExamNow(isTimeout) {
+      stopTimer();
+      examSubmitted = true;
+      let correct = 0, wrong = 0, blank = 0;
+      sessionItems.forEach(item => {
+        const sel = sessionAnswers[item.q.id];
+        const ans = getCorrectAns(item.q);
+        if (sel === undefined) blank++;
+        else if (sel === ans) correct++;
+        else {
+          wrong++;
+          state.wrongHistory[item.q.id] = true;
+        }
+      });
+      saveState();
+      const total = sessionItems.length;
+      const score = ((correct / total) * 10).toFixed(2);
+      document.getElementById("resultScoreText").textContent = `${score} / 10`;
+      document.getElementById("resultDetailText").innerHTML = `
+        <span>Đúng: <strong style="color:var(--ok);">${correct}</strong></span>
+        <span>Sai: <strong style="color:var(--err);">${wrong}</strong></span>
+        <span>Chưa làm: <strong>${blank}</strong></span>
+        ${isTimeout ? '<span style="color:var(--accent);font-weight:700;">(Hết giờ)</span>' : ''}
+      `;
+      document.getElementById("resultBanner").style.display = "block";
+      document.getElementById("btnSubmitExam").style.display = "none";
+      renderQuizAll();
+      showToast("Đã nộp bài! Bạn có thể xem lại đáp án từng câu.");
+    }
+
+    function applyFilters(resetPos = false) {
+      const qSearch = (document.getElementById("quizSearch").value || "").trim().toLowerCase();
+      const filterVal = document.getElementById("quizFilter").value;
+      const out = [];
+      sessionItems.forEach((item, idx) => {
+        const q = item.q;
+        const sel = sessionAnswers[q.id];
+        const ans = getCorrectAns(q);
+        if (filterVal === "unanswered" && sel !== undefined) return;
+        if (filterVal === "answered" && sel === undefined) return;
+        if (filterVal === "wrong" && !(sel !== undefined && sel !== ans)) return;
+        if (filterVal === "bookmarked" && !state.bookmarks[q.id]) return;
+        if (qSearch) {
+          const matchText = q.q.toLowerCase().includes(qSearch) ||
+            q.opts.some(o => o.toLowerCase().includes(qSearch)) ||
+            String(q.id) === qSearch ||
+            String(idx + 1) === qSearch;
+          if (!matchText) return;
+        }
+        out.push(idx);
+      });
+      visibleIndices = out;
+      if (resetPos || currentPos >= visibleIndices.length) currentPos = 0;
+      renderQuizAll();
+    }
+
+    function selectAnswer(origOptIdx) {
+      if (visibleIndices.length === 0) return;
+      const item = sessionItems[visibleIndices[currentPos]];
+      const q = item.q;
+      if (currentMode === "exam" && examSubmitted) return;
+
+      sessionAnswers[q.id] = origOptIdx;
+      const ans = getCorrectAns(q);
+      if (currentMode === "practice") {
+        state.practiceAnswers[q.id] = origOptIdx;
+        if (origOptIdx !== ans) state.wrongHistory[q.id] = true;
+        saveState();
+      } else if (currentMode === "wrong") {
+        if (origOptIdx === ans) delete state.wrongHistory[q.id];
+        else state.wrongHistory[q.id] = true;
+        saveState();
+      }
+
+      renderQuizAll();
+
+      if (currentMode === "practice" && state.autoNext && currentPos < visibleIndices.length - 1) {
+        setTimeout(() => {
+          if (currentMode === "practice" && currentPos < visibleIndices.length - 1) {
+            nextQuestion();
+          }
+        }, 420);
+      }
+    }
+
+    function toggleBookmark() {
+      if (visibleIndices.length === 0) return;
+      const q = sessionItems[visibleIndices[currentPos]].q;
+      if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+      else state.bookmarks[q.id] = true;
+      saveState();
+      renderQuizAll();
+    }
+
+    function prevQuestion() {
+      if (currentPos > 0) {
+        currentPos--;
+        renderQuizAll();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentPos < visibleIndices.length - 1) {
+        currentPos++;
+        renderQuizAll();
+      }
+    }
+
+    function jumpToVisiblePos(pos) {
+      currentPos = pos;
+      closeNavSheet();
+      renderQuizAll();
+    }
+
+    function renderQuizAll() {
+      const doneCount = sessionItems.filter(it => sessionAnswers[it.q.id] !== undefined).length;
+      const pct = sessionItems.length ? Math.round((doneCount / sessionItems.length) * 100) : 0;
+      document.getElementById("quizProgressBar").style.width = `${pct}%`;
+
+      const card = document.getElementById("questionCard");
+      if (visibleIndices.length === 0) {
+        document.getElementById("qCounterBadge").textContent = "0 / 0";
+        document.getElementById("qOrigBadge").textContent = "";
+        document.getElementById("qText").textContent = "Không có câu hỏi nào khớp với bộ lọc / từ khóa hiện tại.";
+        document.getElementById("optionsList").innerHTML = "";
+        document.getElementById("feedbackBox").style.display = "none";
+        document.getElementById("verifyNoteBox").style.display = "none";
+        document.getElementById("visibleIndicator").textContent = "0 / 0";
+        document.getElementById("btnPrev").disabled = true;
+        document.getElementById("btnNext").disabled = true;
+        renderNavGrid();
+        return;
+      }
+
+      const itemIdx = visibleIndices[currentPos];
+      const item = sessionItems[itemIdx];
+      const q = item.q;
+      const sel = sessionAnswers[q.id];
+      const correctAns = getCorrectAns(q);
+      const showResult = (currentMode === "practice" && sel !== undefined) ||
+                         (currentMode === "wrong" && sel !== undefined) ||
+                         (currentMode === "exam" && examSubmitted);
+
+      document.getElementById("qCounterBadge").textContent = `Câu ${itemIdx + 1} / ${sessionItems.length}`;
+      document.getElementById("qOrigBadge").textContent = `Câu gốc #${q.id}`;
+      document.getElementById("qText").textContent = q.q;
+      document.getElementById("visibleIndicator").textContent = `${currentPos + 1} / ${visibleIndices.length}`;
+      document.getElementById("btnPrev").disabled = currentPos <= 0;
+      document.getElementById("btnNext").disabled = currentPos >= visibleIndices.length - 1;
+
+      const bmBtn = document.getElementById("btnBookmark");
+      const isBm = !!state.bookmarks[q.id];
+      bmBtn.className = "bm-btn" + (isBm ? " active" : "");
+      bmBtn.textContent = isBm ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      item.optOrder.forEach((origOptIdx, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (showResult) {
+          if (origOptIdx === correctAns) btn.classList.add("correct");
+          else if (origOptIdx === sel && sel !== correctAns) btn.classList.add("wrong");
+        } else if (origOptIdx === sel) {
+          btn.classList.add("selected");
+        }
+        btn.onclick = () => selectAnswer(origOptIdx);
+        btn.innerHTML = `<span class="opt-key">${LETTERS[displayIdx]}</span><span>${escapeHtml(q.opts[origOptIdx])}</span>`;
+        optsEl.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      if (showResult) {
+        const displayCorrectPos = item.optOrder.indexOf(correctAns);
+        const correctLabel = LETTERS[displayCorrectPos];
+        fb.style.display = "block";
+        if (sel === correctAns) {
+          fb.className = "feedback ok";
+          fb.textContent = `✓ Chính xác! Đáp án đúng là ${correctLabel}.`;
+        } else if (sel === undefined) {
+          fb.className = "feedback info";
+          fb.textContent = `Bạn chưa chọn đáp án. Đáp án đúng là ${correctLabel}: ${q.opts[correctAns]}`;
+        } else {
+          fb.className = "feedback err";
+          fb.textContent = `✗ Chưa đúng. Đáp án đúng là ${correctLabel}: ${q.opts[correctAns]}`;
+        }
+      } else {
+        fb.style.display = "none";
+      }
+
+      document.getElementById("verifyNoteBox").style.display = (q.verify && showResult) ? "block" : "none";
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      visibleIndices.forEach((itemIdx, pos) => {
+        const q = sessionItems[itemIdx].q;
+        const sel = sessionAnswers[q.id];
+        const ans = getCorrectAns(q);
+        const btn = document.createElement("button");
+        btn.className = "nav-cell";
+        btn.textContent = itemIdx + 1;
+        if (sel !== undefined) {
+          if (currentMode === "exam" && !examSubmitted) btn.classList.add("sel");
+          else btn.classList.add(sel === ans ? "ok" : "err");
+        }
+        if (pos === currentPos) btn.classList.add("current");
+        if (state.bookmarks[q.id]) btn.classList.add("bookmarked");
+        btn.onclick = () => jumpToVisiblePos(pos);
+        grid.appendChild(btn);
+      });
+    }
+
+    function openNavSheet() {
+      document.getElementById("navPanel").classList.add("open");
+      document.getElementById("sheetOverlay").classList.add("open");
+    }
+
+    function closeNavSheet() {
+      document.getElementById("navPanel").classList.remove("open");
+      document.getElementById("sheetOverlay").classList.remove("open");
+    }
+
+    function resetCurrentSession() {
+      openConfirmModal(
+        "Làm lại phiên hiện tại",
+        "Xóa các lựa chọn trong chế độ đang mở để làm lại từ đầu?",
+        () => {
+          if (currentMode === "practice") {
+            state.practiceAnswers = {};
+            saveState();
+            startPractice();
+          } else if (currentMode === "exam") {
+            startExam();
+          } else if (currentMode === "wrong") {
+            sessionAnswers = {};
+            currentPos = 0;
+            renderQuizAll();
+          }
+          showToast("Đã đặt lại phiên làm bài.");
+        }
+      );
+    }
+
+    function confirmResetAll() {
+      openConfirmModal(
+        "Làm lại toàn bộ dữ liệu",
+        "Thao tác này sẽ xóa tiến độ ôn tập, kho câu sai và đánh dấu đã lưu (giữ nguyên đáp án bạn đã tự sửa).",
+        () => {
+          state.practiceAnswers = {};
+          state.wrongHistory = {};
+          state.bookmarks = {};
+          saveState();
+          updateHomeStats();
+          showToast("Đã xóa toàn bộ tiến độ làm bài.");
+        }
+      );
+    }
+
+    // Quick Review & Edit Answers
+    function openQuickReview() {
+      stopTimer();
+      currentMode = "review";
+      document.getElementById("reviewSearch").value = "";
+      renderReviewList();
+      switchView("viewReview");
+    }
+
+    function renderReviewList() {
+      const term = (document.getElementById("reviewSearch").value || "").trim().toLowerCase();
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+      BASE_QUESTIONS.forEach(q => {
+        if (term) {
+          const hit = String(q.id) === term || q.q.toLowerCase().includes(term) || q.opts.some(o => o.toLowerCase().includes(term));
+          if (!hit) return;
+        }
+        const curAns = getCorrectAns(q);
+        const div = document.createElement("div");
+        div.className = "review-item";
+        let optsHtml = "";
+        q.opts.forEach((optText, i) => {
+          optsHtml += `<button class="review-opt ${i === curAns ? "is-ans" : ""}" onclick="setCustomAnswer(${q.id}, ${i})"><strong>${LETTERS[i]}.</strong> ${escapeHtml(optText)}</button>`;
+        });
+        const noteHtml = q.verify ? `<div class="verify-note">Lưu ý: Vui lòng đối chiếu lại ngày ban hành Chỉ thị 07-CT/TW theo đáp án tô đậm/gạch chân trong file Word gốc (có thể đổi trực tiếp ở mục Xem nhanh &amp; Sửa đáp án).</div>` : "";
+        div.innerHTML = `<h4><span class="badge" style="margin-right:6px;">Câu ${q.id}</span>${escapeHtml(q.q)}</h4><div class="review-opts">${optsHtml}</div>${noteHtml}`;
+        list.appendChild(div);
+      });
+    }
+
+    function setCustomAnswer(qId, optIdx) {
+      state.customAns[qId] = optIdx;
+      saveState();
+      renderReviewList();
+      showToast(`Đã đổi đáp án Câu ${qId} thành ${LETTERS[optIdx]}.`);
+    }
+
+    function resetCustomAnswers() {
+      openConfirmModal(
+        "Khôi phục đáp án gốc",
+        "Đặt lại toàn bộ đáp án đúng về mặc định ban đầu?",
+        () => {
+          state.customAns = {};
+          saveState();
+          renderReviewList();
+          showToast("Đã khôi phục đáp án mặc định.");
+        }
+      );
+    }
+
+    function downloadIndexHtml() {
+      const updatedQuestions = BASE_QUESTIONS.map(q => {
+        const copy = { ...q, ans: getCorrectAns(q) };
+        return copy;
+      });
+      const jsonStr = JSON.stringify(updatedQuestions, null, 2);
+      const clone = document.documentElement.cloneNode(true);
+      const dataScript = clone.querySelector("#questionsDataScript");
+      if (dataScript) {
+        dataScript.textContent = `\n    const BASE_QUESTIONS = ${jsonStr};\n  `;
+      }
+      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Đã tải file index.html kèm bộ đáp án hiện tại!");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (currentMode !== "practice" && currentMode !== "exam" && currentMode !== "wrong") return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (document.getElementById("confirmModal").classList.contains("open")) return;
+
+      const key = e.key.toLowerCase();
+      if (e.key === "ArrowRight") { e.preventDefault(); nextQuestion(); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prevQuestion(); return; }
+
+      const map = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 };
+      if (map[key] !== undefined && visibleIndices.length > 0) {
+        const item = sessionItems[visibleIndices[currentPos]];
+        const origOptIdx = item.optOrder[map[key]];
+        if (origOptIdx !== undefined) selectAnswer(origOptIdx);
+      }
+    });
+
+    loadState();
+    updateHomeStats();
+  </script>
+</body>
+</html>
